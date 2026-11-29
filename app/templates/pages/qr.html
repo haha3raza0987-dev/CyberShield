@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ===== Вступление ===== -->
+<div class="hero">
+    <span class="eyebrow"><i></i>{{ t('qr.eyebrow') }}</span>
+    <h1>{{ t('qr.h1') }}</h1>
+    <p class="sub">{{ t('qr.sub') }}</p>
+</div>
+
+<!-- ===== Сканер ===== -->
+<div class="card" id="dz">
+    <div class="row">
+        <button id="cam-btn" onclick="toggleCam()">{{ t('qr.cam') }}</button>
+        <button class="ghost" onclick="document.getElementById('pick').click()">{{ t('qr.file') }}</button>
+        <input id="pick" type="file" accept="image/*" class="hide" onchange="pickFile(this)">
+        <input id="snap" type="file" accept="image/*" capture="environment" class="hide" onchange="pickFile(this)">
+    </div>
+
+    <div id="camwrap" class="hide" style="position:relative;max-width:420px;margin:12px 0">
+        <video id="cam" playsinline muted style="width:100%;border-radius:14px;border:1px solid var(--line);background:#000"></video>
+        <div style="position:absolute;inset:18% 18%;border:2px solid #00e5ff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none"></div>
+        <div class="muted" id="camhint" style="text-align:center;margin-top:6px"></div>
+    </div>
+
+    <p class="muted" style="font-size:13px;margin:8px 0">{{ t('qr.drop') }}</p>
+
+    <label class="muted" for="manual" style="font-size:13px">{{ t('qr.manual') }}</label>
+    <textarea id="manual" maxlength="3000" rows="2" placeholder="{{ t('qr.manual.ph') }}"></textarea>
+    <div class="row">
+        <button id="chk-btn" onclick="checkManual()">{{ t('qr.check') }}</button>
+    </div>
+    <p class="muted" style="font-size:13px;margin:0">🔒 {{ t('qr.privacy') }}</p>
+</div>
+
+<!-- ===== Результат ===== -->
+<div id="out" class="card hide">
+    <div class="res">
+        <div class="gauge" id="gauge">
+            <div><span id="sc">0</span><small>{{ t('check.of100') }}</small></div>
+        </div>
+        <div style="flex:1;min-width:220px">
+            <span id="badge" class="badge"></span>
+            <div class="row" id="ents"></div>
+            <h3 style="margin:10px 0 4px">{{ t('qr.res.why') }}</h3>
+            <ul id="reasons"></ul>
+        </div>
+    </div>
+
+    <h3>{{ t('qr.res.content') }}</h3>
+    <pre id="content" style="white-space:pre-wrap;word-break:break-all;background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Consolas,monospace"></pre>
+
+    <h3>{{ t('qr.res.advice') }}</h3>
+    <ul id="advice"></ul>
+
+    <div class="row" id="actions"></div>
+</div>
+
+<!-- ===== Памятка ===== -->
+<div class="card">
+    <h3 style="margin-top:0">{{ t('qr.tips.h') }}</h3>
+    <ul>
+        <li>{{ t('qr.tip1') }}</li>
+        <li>{{ t('qr.tip2') }}</li>
+        <li>{{ t('qr.tip3') }}</li>
+        <li>{{ t('qr.tip4') }}</li>
+    </ul>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>window.I18N = {{ js_t('qr.js.')|tojson }};</script>
+<script src="{{ url_for('static', filename='js/qr.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ t('fam.h1') }}</h1>
+<p class="sub">{{ t('fam.sub') }}</p>
+
+<div class="two">
+
+    <!-- Левая колонка: кодовое слово и контакт -->
+    <div>
+        <div class="card">
+            <h3 style="margin-top:0">{{ t('fam.code.h') }}</h3>
+            <div id="cw" style="font:800 28px ui-monospace,Consolas,monospace;background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center">—</div>
+            <div class="row">
+                <button onclick="genWord()">{{ t('fam.code.gen') }}</button>
+                <button class="ghost" onclick="copyText('cw',this)">{{ t('fam.code.copy') }}</button>
+            </div>
+            <p class="muted" style="margin-bottom:0">{{ t('fam.code.hint') }}</p>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0">{{ t('fam.rel.h') }}</h3>
+            <input id="rel" type="text" placeholder="{{ t('fam.rel.name') }}" maxlength="40">
+            <div style="height:8px"></div>
+            <input id="rt" type="tel" placeholder="{{ t('fam.rel.phone') }}" maxlength="25">
+            <div class="row">
+                <button class="ghost" onclick="saveRel(this)">{{ t('fam.rel.save') }}</button>
+                <a id="rc" href="#"><button type="button">{{ t('fam.rel.call') }}</button></a>
+            </div>
+            <p class="muted" style="margin-bottom:0">{{ t('fam.rel.hint') }}</p>
+        </div>
+    </div>
+
+    <!-- Правая колонка: памятка -->
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('fam.memo.h') }}</h3>
+        <div class="row" style="margin-top:0">
+            <button class="sm" id="lru" onclick="setLang('ru')">Русский</button>
+            <button class="ghost sm" id="ltj" onclick="setLang('tj')">Тоҷикӣ</button>
+        </div>
+        <pre id="ft" style="white-space:pre-wrap;background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.6 system-ui,Segoe UI,sans-serif"></pre>
+        <div class="row">
+            <button onclick="shareMemo(this)">{{ t('fam.memo.share') }}</button>
+            <button class="ghost" onclick="copyText('ft',this)">{{ t('fam.code.copy') }}</button>
+        </div>
+        <p class="muted" style="margin-bottom:0">{{ t('fam.memo.hint') }}</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>window.SITE_LANG = {{ lang|tojson }};</script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/family.js') }}"></script>
+{% endblock %}

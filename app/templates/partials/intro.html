@@ -1,0 +1,186 @@
+<!-- ===== Интро CyberShield: показывается один раз за сессию браузера, затем открывается сайт ===== -->
+<script>
+    // Если интро уже показывали в этой вкладке — сразу прячем его, чтобы не мигало
+    (function () {
+        try { if (sessionStorage.getItem('introSeen') === '1' || location.pathname.indexOf('/certificate') === 0) document.documentElement.classList.add('no-intro'); } catch (e) { }
+    })();
+</script>
+<style>
+    html.no-intro #intro { display: none !important; }
+    html.intro-on, html.intro-on body { overflow: hidden; }
+
+    #intro { --cyan: #00e5ff; --green: #00ff9d; --red: #ff3b57; --ibg: #04080f;
+        position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(ellipse at center, #0a1626 0%, var(--ibg) 70%); transition: opacity .7s ease; cursor: pointer;
+        font-family: "Segoe UI", system-ui, sans-serif; text-align: center; }
+    #intro, #intro * { box-sizing: border-box; }
+    #intro.hide { opacity: 0; pointer-events: none; }
+    #intro canvas#rain { position: absolute; inset: 0; opacity: .3; }
+
+    /* Щит */
+    #intro .shield-wrap { position: relative; width: 120px; height: 144px; z-index: 2; }
+    #intro svg.shield { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 14px rgba(0,229,255,.7)); }
+    #intro .outline { fill: rgba(0,229,255,.06); stroke: var(--cyan); stroke-width: 3; stroke-linejoin: round;
+        stroke-dasharray: 400; stroke-dashoffset: 400; animation: i-draw .7s .1s ease forwards, i-fill .5s .8s ease forwards; }
+    #intro .inner { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .8;
+        stroke-dasharray: 80; stroke-dashoffset: 80; animation: i-draw .5s .7s ease forwards; }
+    @keyframes i-draw { to { stroke-dashoffset: 0; } }
+    @keyframes i-fill { to { fill: rgba(0,229,255,.16); } }
+
+    #intro h1 { z-index: 2; margin: 20px 0 0; font-size: clamp(30px,6vw,48px); font-weight: 800; letter-spacing: .14em; color: #fff;
+        opacity: 0; animation: i-rise .5s .8s ease forwards; text-shadow: 0 0 18px rgba(0,229,255,.6); }
+    #intro h1 span { color: var(--cyan); }
+    #intro .tag { z-index: 2; position: relative; margin-top: 8px; color: #8fb4c8; letter-spacing: .22em; font-size: clamp(11px,2vw,13px); text-transform: uppercase;
+        opacity: 0; animation: i-rise .5s 1s ease forwards; padding: 0 12px; }
+    @keyframes i-rise { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+
+    /* Окно с кодом */
+    #intro .term { z-index: 2; position: relative; margin-top: 22px; width: min(380px,86vw); height: 150px; padding: 12px 14px; overflow: hidden; text-align: left;
+        background: rgba(5,12,20,.85); border: 1px solid rgba(0,229,255,.3); border-radius: 8px;
+        font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.55; color: var(--green);
+        opacity: 0; transition: opacity .3s; box-shadow: 0 0 20px rgba(0,229,255,.12); }
+    #intro .term.show { opacity: 1; }
+    #intro .term div { white-space: nowrap; }
+    #intro .term .ok { color: var(--cyan); }
+    #intro .term .last::after { content: "_"; animation: i-blink .6s steps(1) infinite; }
+    @keyframes i-blink { 50% { opacity: 0; } }
+
+    #intro .ibar { z-index: 2; position: relative; width: min(380px,86vw); height: 3px; margin-top: 14px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
+    #intro .ibar b { display: block; height: 100%; width: 0; background: linear-gradient(90deg,var(--cyan),var(--green)); }
+    #intro .ibar.run b { animation: i-load 2.4s linear forwards; }
+    @keyframes i-load { to { width: 100%; } }
+    #intro .skip { position: absolute; bottom: 14px; z-index: 2; color: #4d6676; font-size: 10px; letter-spacing: .15em; }
+
+    /* Окна с угрозами */
+    #intro .win { position: absolute; z-index: 3; width: min(270px,44vw); background: #0d1624; border: 1px solid rgba(255,59,87,.7); border-radius: 8px; text-align: left;
+        box-shadow: 0 0 22px rgba(255,59,87,.35), 0 8px 24px rgba(0,0,0,.5); overflow: hidden;
+        opacity: 0; transform: scale(.6); pointer-events: none; }
+    #intro .win.show { animation: i-pop .35s cubic-bezier(.2,1.4,.4,1) forwards; }
+    @keyframes i-pop { to { opacity: 1; transform: scale(1); } }
+    #intro .win .tb { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; font-size: 12px; font-weight: 600;
+        color: #fff; background: linear-gradient(90deg,#8d1226,#c2213a); }
+    #intro .win .tb b { font-weight: 400; opacity: .8; }
+    #intro .win .bd { padding: 10px 12px 12px; }
+    #intro .win .m { margin: 0; font-family: Consolas, monospace; font-size: 11px; color: #c8d6e0; word-break: break-all; line-height: 1.4; }
+    #intro .win .st { margin: 8px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--red); }
+    #intro .win.gone { animation: i-vanish .35s ease forwards; }
+    @keyframes i-vanish { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.4); } }
+
+    #intro .w1 { left: 5%; top: 12%; }
+    #intro .w2 { right: 5%; top: 20%; }
+    #intro .w3 { left: 7%; bottom: 14%; }
+    #intro .w4 { right: 7%; bottom: 20%; }
+</style>
+
+<div id="intro" role="presentation">
+    <canvas id="rain"></canvas>
+
+    <div class="win w1">
+        <div class="tb"><span>{{ t('intro.w1.t') }}</span><b>✕</b></div>
+        <div class="bd"><p class="m">http://free-prize-gift.xyz/login</p><p class="st">{{ t('intro.w1.s') }}</p></div>
+    </div>
+    <div class="win w2">
+        <div class="tb"><span>{{ t('intro.w2.t') }}</span><b>✕</b></div>
+        <div class="bd"><p class="m">invoice_2026.pdf.exe</p><p class="st">{{ t('intro.w2.s') }}</p></div>
+    </div>
+    <div class="win w3">
+        <div class="tb"><span>{{ t('intro.w3.t') }}</span><b>✕</b></div>
+        <div class="bd"><p class="m">{{ t('intro.w3.m') }}</p><p class="st">{{ t('intro.w3.s') }}</p></div>
+    </div>
+    <div class="win w4">
+        <div class="tb"><span>{{ t('intro.w4.t') }}</span><b>✕</b></div>
+        <div class="bd"><p class="m">{{ t('intro.w4.m') }}</p><p class="st">{{ t('intro.w4.s') }}</p></div>
+    </div>
+
+    <div class="shield-wrap">
+        <svg class="shield" viewBox="0 0 100 120">
+            <path class="outline" d="M50 6 L90 22 V58 C90 86 72 104 50 114 C28 104 10 86 10 58 V22 Z"/>
+            <path class="inner" d="M32 60 L46 74 L70 46"/>
+        </svg>
+    </div>
+    <h1>CYBER<span>SHIELD</span></h1>
+    <div class="tag">{{ t('intro.tag') }}</div>
+
+    <div class="term" id="term"></div>
+    <div class="ibar" id="ibar"><b></b></div>
+    <div class="skip">{{ t('intro.skip') }}</div>
+</div>
+
+<script>
+(function () {
+    var intro = document.getElementById('intro');
+    var root = document.documentElement;
+    if (!intro) return;
+    if (root.classList.contains('no-intro')) { intro.remove(); return; }
+    root.classList.add('intro-on');
+
+    // ---------- Фоновый «цифровой дождь» ----------
+    var c = document.getElementById('rain'), x = c.getContext('2d');
+    var w, h, cols, drops;
+    function resize() { w = c.width = innerWidth; h = c.height = innerHeight; cols = Math.floor(w / 18); drops = Array(cols).fill(0).map(function () { return Math.random() * h / 18; }); }
+    resize(); addEventListener('resize', resize);
+    var chars = '01ABCDEF<>/{}#$%';
+    var rainTimer = setInterval(function () {
+        x.fillStyle = 'rgba(4,8,15,.12)'; x.fillRect(0, 0, w, h);
+        x.fillStyle = '#00e5ff'; x.font = '14px monospace';
+        drops.forEach(function (y, i) {
+            x.fillText(chars[Math.random() * chars.length | 0], i * 18, y * 18);
+            drops[i] = (y * 18 > h && Math.random() > .975) ? 0 : y + 1;
+        });
+    }, 60);
+
+    // ---------- Сценарий интро ----------
+    var term = document.getElementById('term');
+    var wins = Array.prototype.slice.call(intro.querySelectorAll('.win'));
+    var done = false;
+    function at(ms, fn) { setTimeout(function () { if (!done) fn(); }, ms); }
+
+    wins.forEach(function (win, i) { at(1200 + i * 250, function () { win.classList.add('show'); }); });
+    wins.forEach(function (win, i) { at(2600 + i * 250, function () { win.classList.add('gone'); }); });
+
+    var lines = [
+        ['> cybershield --start', ''],
+        ['> loading core modules ......', 'OK'],
+        ['> link_scanner ..............', 'OK'],
+        ['> message_filter ............', 'OK'],
+        ['> file_analyzer .............', 'OK'],
+        ['> threat database sync ......', 'OK'],
+        ['> access granted', '']
+    ];
+    var li = 0;
+    function nextLine() {
+        if (done || li >= lines.length) return;
+        var txt = lines[li][0], ok = lines[li][1];
+        var el = document.createElement('div');
+        term.appendChild(el);
+        var i = 0;
+        var t = setInterval(function () {
+            if (done) { clearInterval(t); return; }
+            el.textContent = txt.slice(0, ++i);
+            if (i >= txt.length) {
+                clearInterval(t);
+                if (ok) { var s = document.createElement('span'); s.className = 'ok'; s.textContent = ' ' + ok; el.appendChild(s); }
+                if (li === lines.length - 1) el.classList.add('last');
+                li++; setTimeout(nextLine, 50);
+            }
+        }, 9);
+    }
+    at(3500, function () { term.classList.add('show'); document.getElementById('ibar').classList.add('run'); nextLine(); });
+    at(6200, finish);
+
+    // ---------- Завершение: открываем сайт ----------
+    function finish() {
+        if (done) return; done = true;
+        try { sessionStorage.setItem('introSeen', '1'); } catch (e) { }
+        intro.classList.add('hide');
+        setTimeout(function () {
+            clearInterval(rainTimer);
+            intro.remove();
+            root.classList.remove('intro-on');
+            document.dispatchEvent(new Event('introDone'));
+        }, 700);
+    }
+    intro.addEventListener('click', finish);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') finish(); });
+})();
+</script>

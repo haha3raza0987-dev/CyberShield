@@ -1,0 +1,247 @@
+/* Стили только для главной страницы */
+
+/* ============================================================
+   ГЛАВНАЯ: первый экран
+   ============================================================ */
+
+.lp-hero {
+    padding: 30px 0 8px;
+}
+
+.lp-hero h1 {
+    font-size: clamp(32px, 7vw, 58px);
+    line-height: 1.06;
+    margin: 14px 0 14px;
+}
+
+.lp-hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--acc), var(--acc2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none;
+}
+
+.lp-hero p.sub {
+    font-size: 18px;
+    max-width: 640px;
+}
+
+.lp-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0 6px;
+}
+
+.lp-cta a {
+    text-decoration: none;
+}
+
+.lp-cta button {
+    padding: 15px 26px;
+    font-size: 16px;
+}
+
+.lp-qc {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.lp-qc input {
+    flex: 1;
+    min-width: 220px;
+    font: 15px var(--mono);
+}
+
+/* ============================================================
+   ГЛАВНАЯ: секции и сетка возможностей
+   ============================================================ */
+
+.lp-sec {
+    margin: 44px 0 10px;
+}
+
+.lp-sec h2 {
+    font-size: clamp(22px, 4vw, 30px);
+    margin: 0 0 4px;
+    letter-spacing: -.3px;
+}
+
+.lp-sec p {
+    color: var(--mut);
+    margin: 0 0 6px;
+}
+
+.lp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.lp-grid .card {
+    margin: 0;
+}
+
+a.feat {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.feat .ic {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+a.feat b {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+a.feat span.d {
+    color: var(--mut);
+    font-size: 14px;
+}
+
+a.feat:hover b {
+    color: var(--acc);
+}
+
+/* ============================================================
+   ГЛАВНАЯ: шаги «Как это работает»
+   ============================================================ */
+
+.lp-steps {
+    counter-reset: s;
+}
+
+.lp-steps .card {
+    padding-left: 64px;
+}
+
+.lp-steps .card::before {
+    counter-increment: s;
+    content: counter(s);
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--acc);
+    background: #00e5ff14;
+    color: var(--acc);
+    font: 800 17px var(--mono);
+    box-shadow: 0 0 16px #00e5ff33;
+}
+
+/* ============================================================
+   ГЛАВНАЯ: раскрывающиеся схемы обмана
+   ============================================================ */
+
+.lp-acc details {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    margin: 9px 0;
+    transition: border-color .2s;
+}
+
+.lp-acc details[open] {
+    border-color: #00e5ff66;
+}
+
+.lp-acc summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.lp-acc summary::-webkit-details-marker {
+    display: none;
+}
+
+.lp-acc summary::after {
+    content: "+";
+    float: right;
+    color: var(--acc);
+    font: 800 20px var(--mono);
+}
+
+.lp-acc details[open] summary::after {
+    content: "–";
+}
+
+.lp-acc .in {
+    padding: 0 16px 14px;
+    color: var(--mut);
+}
+
+.lp-acc .in b {
+    color: var(--tx);
+}
+
+/* ============================================================
+   ГЛАВНАЯ: четыре золотых правила
+   ============================================================ */
+
+.rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.rule {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc2);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 14px 16px;
+}
+
+.rule b {
+    display: block;
+    color: var(--acc);
+    font: 800 13px var(--mono);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   ГЛАВНАЯ: блок SOS
+   ============================================================ */
+
+.lp-sos {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-color: #ff3b6b66;
+    background: linear-gradient(160deg, #2a0f1d, var(--card));
+}
+
+.lp-sos h3 {
+    margin: 0 0 4px;
+}
+
+.lp-sos a {
+    text-decoration: none;
+}
+
+.lp-sos button {
+    background: linear-gradient(135deg, #ff3b6b, #ff2bd6);
+    color: #fff;
+}

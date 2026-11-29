@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{ lang }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#07060f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7L16 2Z' fill='%2307060f' stroke='%2300e5ff' stroke-width='2'/%3E%3C/svg%3E">
+    <script>
+        // Тема применяется до отрисовки страницы, чтобы не было вспышки
+        (function () { try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { } })();
+    </script>
+    <script>window.SITE_LANG = {{ lang|tojson }};</script>
+    <title>{{ title }} — {{ app_name }}</title>
+
+    <!-- Стили: общие -> страницы -> чат (порядок важен) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block page_css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+</head>
+
+<body>
+
+    {% include "partials/intro.html" %}
+
+    <!-- ===== Шапка: логотип, меню и язык ===== -->
+    <header>
+        <a class="logo" href="/" aria-label="{{ t('nav.home') }}">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="g" x1="4" y1="2" x2="28" y2="30">
+                        <stop stop-color="#00e5ff" />
+                        <stop offset="1" stop-color="#ff2bd6" />
+                    </linearGradient>
+                </defs>
+                <path d="M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.5 12-15V7L16 2Z" fill="#0f0d1f" stroke="url(#g)" stroke-width="2" />
+                <path d="m10.5 16 4 4 7-8" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Кибер<span>Чеки</span> {% if lang == 'tg' %}Хуҷанд{% else %}Худжанд{% endif %}
+            <small>BETA</small>
+        </a>
+
+        <div class="hdr-right">
+            <nav>
+                {% for key, href, label in nav %}
+                <a href="{{ href }}" class="{{ 'on' if key == active else '' }}">{{ label }}</a>
+                {% endfor %}
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="{{ t('lang.switch') }}">
+                <a href="/lang/ru?next={{ request.path|urlencode }}"
+                   class="lang-btn{{ ' on' if lang == 'ru' else '' }}"
+                   hreflang="ru"
+                   title="Русский">{{ t('lang.ru') }}</a>
+                <a href="/lang/tg?next={{ request.path|urlencode }}"
+                   class="lang-btn{{ ' on' if lang == 'tg' else '' }}"
+                   hreflang="tg"
+                   title="Тоҷикӣ">{{ t('lang.tg') }}</a>
+            </div>
+
+            <button type="button" id="theme-btn" title="{{ t('theme.toggle') }}" aria-label="{{ t('theme.toggle') }}" aria-pressed="false">
+                <span class="t-moon" aria-hidden="true">🌙</span><span class="t-sun" aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== Содержимое страницы ===== -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===== Подвал ===== -->
+    <footer>
+        <b>//</b> {{ t('app.footer') }} <b>//</b>
+    </footer>
+
+    <!-- ===== AI-помощник (на каждой странице) ===== -->
+    {% include "partials/chat_widget.html" %}
+
+    <!-- ===== Скрипты ===== -->
+    {% block scripts %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+
+</html>

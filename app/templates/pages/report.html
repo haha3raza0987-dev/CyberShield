@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ t('rep.h1') }}</h1>
+<p class="sub">{{ t('rep.sub') }}</p>
+
+<!-- ===== Форма жалобы ===== -->
+<div class="card">
+    <div class="two">
+        <div>
+            <label class="muted">{{ t('rep.kind') }}</label>
+            <select id="kind">
+                <option value="domain">{{ t('rep.kind.domain') }}</option>
+                <option value="phone">{{ t('rep.kind.phone') }}</option>
+                <option value="card">{{ t('rep.kind.card') }}</option>
+            </select>
+        </div>
+        <div>
+            <label class="muted">{{ t('rep.cat') }}</label>
+            <select id="cat"></select>
+        </div>
+    </div>
+
+    <label class="muted" style="display:block;margin-top:10px">{{ t('rep.val') }}</label>
+    <input id="val" placeholder="{{ t('rep.val.ph') }}">
+
+    <label class="muted" style="display:block;margin-top:10px">{{ t('rep.com') }}</label>
+    <input id="com" maxlength="200" placeholder="{{ t('rep.com.ph') }}">
+
+    <div class="row"><button onclick="send()">{{ t('rep.send') }}</button></div>
+    <p id="msg" class="muted"></p>
+    <p class="muted" style="font-size:13px">{{ t('rep.privacy') }}</p>
+</div>
+
+<!-- ===== Недавние жалобы ===== -->
+<div class="card">
+    <h3 style="margin-top:0">{{ t('rep.recent') }}</h3>
+    <table id="pub"></table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>var CATS = {{ categories | tojson }};</script>
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+{% endblock %}

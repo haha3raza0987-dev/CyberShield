@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/certificate.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="cert">
+    <div style="font-size:60px">🛡️</div>
+    <h1>{{ t('cert.h1') }}</h1>
+    <p class="muted">{{ app_name }}</p>
+    <p>{{ t('cert.line1') }}</p>
+    <div class="n">{{ name }}</div>
+    <p>
+        {{ t('cert.line2') }}<br>
+        <b style="font-size:26px">{{ score }} {{ t('cert.of') }} 10</b>
+    </p>
+    <p class="muted">{{ t('cert.date') }} {{ date }}</p>
+</div>
+
+<div class="row noprint" style="justify-content:center">
+    <button onclick="window.print()">{{ t('cert.print') }}</button>
+</div>
+{% endblock %}

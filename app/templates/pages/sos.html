@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ t('sos.h1') }}</h1>
+<p class="sub">{{ t('sos.sub') }}</p>
+
+<!-- ===== Таймер ===== -->
+<div class="card">
+    <div style="font:800 54px/1 ui-monospace,Consolas,monospace" id="tm">00:00</div>
+    <div class="row">
+        <button class="bad" onclick="startSos()">{{ t('sos.start') }}</button>
+        <button class="ghost" onclick="resetSos()">{{ t('sos.reset') }}</button>
+    </div>
+</div>
+
+<div class="two">
+
+    <!-- Левая колонка: банк и заявление -->
+    <div>
+        <div class="card">
+            <h3 style="margin-top:0">{{ t('sos.bank.h') }}</h3>
+            <input id="bt" type="tel" placeholder="{{ t('sos.bank.ph') }}" oninput="saveBank()">
+            <div class="row"><a id="bc" href="#"><button type="button">{{ t('sos.bank.call') }}</button></a></div>
+            <p class="muted" style="margin-bottom:0">{{ t('sos.bank.hint') }}</p>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0">{{ t('sos.claim.h') }}</h3>
+            <input id="am" type="text" placeholder="{{ t('sos.claim.ph') }}" oninput="buildClaim()">
+            <pre id="sm" style="white-space:pre-wrap;background:var(--inp);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Consolas,monospace"></pre>
+            <button class="ghost sm" onclick="copyText('sm',this)">{{ t('sos.copy') }}</button>
+        </div>
+    </div>
+
+    <!-- Правая колонка: чек-лист -->
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('sos.plan.h') }}</h3>
+        <div id="steps"></div>
+        <p class="muted">
+            {{ t('sos.warn.pre') }} <a href="/report" style="color:var(--acc)">{{ t('sos.warn.link') }}</a>{{ t('sos.warn.post') }}
+        </p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>window.I18N = {{ js_t('sos.js.')|tojson }};</script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sos.js') }}"></script>
+{% endblock %}

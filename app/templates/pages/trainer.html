@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ t('trn.h1') }}</h1>
+<p class="sub">{{ t('trn.sub') }}</p>
+
+<div class="card" id="game">
+
+    <!-- Экран 1: ввод имени -->
+    <div id="start">
+        <input id="nick" maxlength="20" placeholder="{{ t('trn.nick.ph') }}">
+        <div class="row"><button onclick="begin()">{{ t('trn.begin') }}</button></div>
+    </div>
+
+    <!-- Экран 2: вопросы -->
+    <div id="play" class="hide">
+        <div class="muted" id="prog"></div>
+        <h3 id="qtext" style="margin:10px 0"></h3>
+
+        <div class="opt" id="opts">
+            <button class="bad" onclick="ans(true)">{{ t('trn.scam') }}</button>
+            <button class="good" onclick="ans(false)">{{ t('trn.fine') }}</button>
+        </div>
+
+        <div id="fb" class="hide" style="margin-top:14px"></div>
+        <div class="row"><button id="next" class="hide" onclick="nextQ()">{{ t('trn.next') }}</button></div>
+    </div>
+
+    <!-- Экран 3: итог (заполняет trainer.js) -->
+    <div id="end" class="hide"></div>
+</div>
+
+<!-- ===== Таблица лидеров ===== -->
+<div class="card">
+    <h3 style="margin-top:0">{{ t('tr.leaders') }}</h3>
+    <table id="lb"></table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>window.I18N = {{ js_t('trn.js.')|tojson }};</script>
+<script src="{{ url_for('static', filename='js/trainer.js') }}"></script>
+{% endblock %}

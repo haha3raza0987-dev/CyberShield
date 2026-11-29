@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ===== Вступление ===== -->
+<div class="hero">
+    <span class="eyebrow"><i></i>{{ t('check.eyebrow') }}</span>
+    <h1>{{ t('check.h1') }}</h1>
+    <p class="sub">{{ t('check.sub') }}</p>
+    <div class="pills">
+        <span><b>&gt;</b> {{ t('lp.pill.links') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.sms') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.phones') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.cards') }}</span>
+    </div>
+</div>
+
+<!-- ===== Ввод сообщения и примеры ===== -->
+<div class="card">
+    <textarea id="inp" maxlength="3000"
+              placeholder="{{ t('check.ph') }}"></textarea>
+
+    <div class="row">
+        <button id="chk-btn" onclick="check()">{{ t('check.btn') }}</button>
+        <button class="ghost" onclick="clearAll()">{{ t('check.clear') }}</button>
+    </div>
+
+    <div class="row">
+        <span class="muted" style="font-size:13px">{{ t('check.examples') }}</span>
+        <button class="chip" onclick="ex(0)">{{ t('check.ex0') }}</button>
+        <button class="chip" onclick="ex(1)">{{ t('check.ex1') }}</button>
+        <button class="chip" onclick="ex(2)">{{ t('check.ex2') }}</button>
+        <button class="chip" onclick="ex(3)">{{ t('check.ex3') }}</button>
+        <button class="chip" onclick="ex(4)">{{ t('check.ex4') }}</button>
+    </div>
+</div>
+
+<a class="card feat" href="/qr" style="display:flex;gap:12px;align-items:center;text-decoration:none">
+    <span class="ic" style="font-size:28px">📷</span>
+    <span><b>{{ t('lp.f.qr') }}</b><br><span class="muted">{{ t('lp.f.qr.d') }}</span></span>
+</a>
+
+<!-- ===== Результат проверки (скрыт, пока нет ответа) ===== -->
+<div id="out" class="card hide">
+    <div class="res">
+        <div class="gauge" id="gauge">
+            <div><span id="sc">0</span><small>{{ t('check.of100') }}</small></div>
+        </div>
+
+        <div style="flex:1;min-width:220px">
+            <span id="badge" class="badge"></span>
+            <div class="row" id="ents"></div>
+            <h3 style="margin:10px 0 4px">{{ t('check.why') }}</h3>
+            <ul id="reasons"></ul>
+        </div>
+    </div>
+
+    <!-- Подробный отчёт: из чего сложилась оценка -->
+    <div id="bd" class="muted" style="font-size:13px;margin:6px 0 10px"></div>
+
+    <h3>{{ t('check.advice') }}</h3>
+    <ul id="advice"></ul>
+
+    <div class="row">
+        <button class="ghost sm" onclick="copyReport()">📋 Скопировать отчёт</button>
+        <button class="ghost sm" onclick="downloadReport()">⬇ Скачать отчёт (.txt)</button>
+        <a id="rep" class="hide" href="#"><button class="sm bad">🚩 Сообщить о мошенниках</button></a>
+    </div>
+</div>
+
+<!-- ===== История проверок (хранится только в браузере) ===== -->
+<div class="card hide" id="histbox">
+    <div class="row" style="margin:0;justify-content:space-between">
+        <h3 style="margin:0">Ваши последние проверки</h3>
+        <button class="ghost sm" onclick="clearHist()">Очистить</button>
+    </div>
+
+    <!-- Фильтры истории -->
+    <div class="row" style="margin:8px 0">
+        <select id="hfilter" onchange="showHist()" style="width:auto">
+            <option value="all">Все проверки</option>
+            <option value="danger">Только опасные</option>
+            <option value="warn">Только подозрительные</option>
+            <option value="safe">Только безопасные</option>
+        </select>
+        <input id="hq" oninput="showHist()" placeholder="Поиск по тексту" style="width:200px">
+    </div>
+    <p class="muted" style="font-size:13px;margin:4px 0">Хранится только в вашем браузере.</p>
+    <table id="hist"></table>
+</div>
+
+<!-- ===== Публичная статистика (заполняет check.js) ===== -->
+<div class="stats" id="pub"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/check.js') }}"></script>
+{% endblock %}

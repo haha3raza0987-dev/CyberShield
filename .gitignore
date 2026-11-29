@@ -1,0 +1,5 @@
+.env
+cybershield.db
+__pycache__/
+*.pyc
+backups/

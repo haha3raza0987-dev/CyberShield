@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ===== Форма входа ===== -->
+<div id="login" class="card">
+    <h2 style="margin-top:0">{{ t('adm.login.h') }}</h2>
+    <input id="pw" type="password" placeholder="{{ t('adm.pw') }}" onkeydown="if(event.key==='Enter')login()">
+    <div class="row"><button onclick="login()">{{ t('adm.enter') }}</button></div>
+    <p id="err" class="muted"></p>
+</div>
+
+<!-- ===== Панель (показывается после входа) ===== -->
+<div id="panel" class="hide">
+
+    <div class="row" style="justify-content:space-between">
+        <h1 style="margin:0">{{ t('adm.h1') }}</h1>
+        <div class="row" style="margin:0">
+            <a href="/admin/export.csv"><button class="ghost sm">⬇ CSV</button></a>
+            <button class="ghost sm" onclick="logout()">{{ t('adm.logout') }}</button>
+        </div>
+    </div>
+    <p class="sub">{{ t('adm.sub') }}</p>
+
+    <!-- Состояние защиты -->
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('adm.sec.h') }}</h3>
+        <div id="sec"></div>
+    </div>
+
+    <!-- Главные цифры -->
+    <div class="stats" id="kpi"></div>
+
+    <!-- Круговая диаграмма -->
+    <div class="card">
+        <div class="row" style="margin:0;gap:24px">
+            <div class="donut" id="donut"><div id="dtot">0</div></div>
+            <div style="flex:1;min-width:220px">
+                <h3 style="margin-top:0">{{ t('adm.res.h') }}</h3>
+                <div id="legend"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('adm.top.h') }}</h3>
+        <div id="top"></div>
+    </div>
+
+    <div class="two">
+        <div class="card" style="margin:0">
+            <h3 style="margin-top:0">{{ t('adm.dom.h') }}</h3>
+            <div id="dom"></div>
+        </div>
+        <div class="card" style="margin:0">
+            <h3 style="margin-top:0">{{ t('adm.days.h') }}</h3>
+            <div id="days"></div>
+        </div>
+    </div>
+
+    <!-- Модерация жалоб -->
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('adm.reps.h') }} <span id="pend" class="tag"></span></h3>
+        <div style="overflow:auto"><table id="reps"></table></div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('adm.last.h') }}</h3>
+        <div style="overflow:auto"><table id="last"></table></div>
+    </div>
+
+    <!-- Инструменты для показа жюри -->
+    <div class="card">
+        <h3 style="margin-top:0">{{ t('adm.demo.h') }}</h3>
+        <div class="row" style="margin:0">
+            <button class="ghost sm" onclick="seed()">{{ t('adm.seed') }}</button>
+            <button class="ghost sm" onclick="resetAll()">{{ t('adm.reset') }}</button>
+            <button class="ghost sm" onclick="backup()">{{ t('adm.backup') }}</button>
+            <button class="ghost sm" onclick="aiTest()">{{ t('adm.aitest') }}</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>window.I18N = {{ js_t('adm.js.')|tojson }};</script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

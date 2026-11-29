@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== Первый экран ===== -->
+<section class="lp-hero">
+    <span class="eyebrow"><i></i>{{ t('lp.eyebrow') }}</span>
+    <h1>{{ t('lp.h1').split('.')[0] }}. <em>{{ t('lp.h1.em') }}</em></h1>
+    <p class="sub">{{ t('lp.sub') }}</p>
+
+    <div class="lp-cta">
+        <a href="/check"><button type="button">{{ t('lp.cta.check') }}</button></a>
+        <a href="/qr"><button type="button" class="ghost">{{ t('lp.cta.qr') }}</button></a>
+        <button type="button" class="ghost" onclick="openChat()">{{ t('lp.cta.ai') }}</button>
+    </div>
+
+    <!-- Быстрая проверка: отправляет на /check -->
+    <form class="lp-qc" onsubmit="return qc(event)">
+        <input id="lp-q" type="text" maxlength="3000" autocomplete="off"
+               aria-label="{{ t('lp.qc.ph') }}"
+               placeholder="{{ t('lp.qc.ph') }}">
+        <button type="submit">{{ t('lp.qc.btn') }}</button>
+    </form>
+
+    <div class="pills">
+        <span><b>&gt;</b> {{ t('lp.pill.links') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.sms') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.phones') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.cards') }}</span>
+        <span><b>&gt;</b> {{ t('lp.pill.lang') }}</span>
+    </div>
+</section>
+
+<!-- ===== Счётчики (числа подставляет landing.js) ===== -->
+<div class="stats">
+    <div class="stat"><b id="lp-a">0</b><span>{{ t('lp.stat.checks') }}</span></div>
+    <div class="stat"><b id="lp-b">0</b><span>{{ t('lp.stat.threats') }}</span></div>
+    <div class="stat"><b id="lp-c">0</b><span>{{ t('lp.stat.reports') }}</span></div>
+</div>
+
+<!-- ===== Как это работает ===== -->
+<section class="lp-sec">
+    <h2>{{ t('lp.how') }}</h2>
+    <p>{{ t('lp.how.sub') }}</p>
+
+    <div class="lp-steps">
+        <div class="card">
+            <b>{{ t('lp.step1') }}</b><br>
+            <span class="muted">{{ t('lp.step1.d') }}</span>
+        </div>
+        <div class="card">
+            <b>{{ t('lp.step2') }}</b><br>
+            <span class="muted">{{ t('lp.step2.d') }}</span>
+        </div>
+        <div class="card">
+            <b>{{ t('lp.step3') }}</b><br>
+            <span class="muted">{{ t('lp.step3.d') }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Возможности сайта ===== -->
+<section class="lp-sec">
+    <h2>Всё для защиты в одном месте</h2>
+
+    <div class="lp-grid">
+        <a class="card feat" href="/check">
+            <span class="ic">🔍</span>
+            <b>Проверка ссылок и SMS</b>
+            <span class="d">Анализ адреса сайта, текста, номеров и карт.</span>
+        </a>
+        <a class="card feat" href="/qr">
+            <span class="ic">📷</span>
+            <b>{{ t('lp.f.qr') }}</b>
+            <span class="d">{{ t('lp.f.qr.d') }}</span>
+        </a>
+        <a class="card feat" href="#" onclick="openChat();return false">
+            <span class="ic">🤖</span>
+            <b>{{ t('lp.f.ai') }}</b>
+            <span class="d">{{ t('lp.f.ai.d') }}</span>
+        </a>
+        <a class="card feat" href="/trainer">
+            <span class="ic">🎮</span>
+            <b>Тренажёр</b>
+            <span class="d">10 ситуаций «мошенник или нет?» и сертификат за хороший результат.</span>
+        </a>
+        <a class="card feat" href="/password">
+            <span class="ic">🔑</span>
+            <b>Пароли</b>
+            <span class="d">Проверка надёжности и генератор. Пароль не покидает ваш браузер.</span>
+        </a>
+        <a class="card feat" href="/family">
+            <span class="ic">👨‍👩‍👧</span>
+            <b>Семейная защита</b>
+            <span class="d">Кодовое слово и памятка для родителей на русском и таджикском.</span>
+        </a>
+        <a class="card feat" href="/report">
+            <span class="ic">🚩</span>
+            <b>База жалоб Худжанда</b>
+            <span class="d">Сообщите о мошеннике, и другие жители будут предупреждены.</span>
+        </a>
+    </div>
+</section>
+
+<!-- ===== Частые схемы обмана (раскрывающиеся блоки) ===== -->
+<section class="lp-sec lp-acc">
+    <h2>Самые частые схемы обмана</h2>
+    <p>Нажмите на схему, чтобы узнать признаки и что делать.</p>
+
+    <details>
+        <summary>📞 «Вам звонят из банка»</summary>
+        <div class="in">
+            <b>Признаки:</b> просят код из SMS, PIN, «перевести деньги на безопасный счёт», установить программу.<br>
+            <b>Что делать:</b> положить трубку и самому позвонить по номеру на обратной стороне карты.
+        </div>
+    </details>
+
+    <details>
+        <summary>👨‍👩‍👧 «Это я, попал в беду»</summary>
+        <div class="in">
+            <b>Признаки:</b> новый номер, срочность, просьба перевести деньги.<br>
+            <b>Что делать:</b> позвонить человеку по старому номеру и спросить кодовое слово семьи.
+        </div>
+    </details>
+
+    <details>
+        <summary>🎁 «Вы выиграли приз»</summary>
+        <div class="in">
+            <b>Признаки:</b> нужно оплатить «доставку», «налог» или «комиссию».<br>
+            <b>Что делать:</b> игнорировать. Настоящие призы не требуют предоплаты.
+        </div>
+    </details>
+
+    <details>
+        <summary>🎣 Фишинг-ссылки</summary>
+        <div class="in">
+            <b>Признаки:</b> адрес похож на банк или оператора, но с подменой букв, зоной .top, .xyz, .click.<br>
+            <b>Что делать:</b> открывать банк только через приложение или закладку, а подозрительную ссылку проверить здесь.
+        </div>
+    </details>
+
+    <details>
+        <summary>📱 Файл .apk и «удалённая помощь»</summary>
+        <div class="in">
+            <b>Признаки:</b> просят установить файл из чата или AnyDesk, RustDesk.<br>
+            <b>Что делать:</b> не устанавливать. Приложения ставятся только из Google Play и App Store.
+        </div>
+    </details>
+
+    <details>
+        <summary>💸 «Лёгкий заработок» и работа за депозит</summary>
+        <div class="in">
+            <b>Признаки:</b> высокий доход без усилий, просят «взнос» или «обучение».<br>
+            <b>Что делать:</b> не платить. Честный работодатель не берёт деньги за трудоустройство.
+        </div>
+    </details>
+</section>
+
+<!-- ===== Золотые правила ===== -->
+<section class="lp-sec">
+    <h2>4 золотых правила</h2>
+
+    <div class="rules">
+        <div class="rule"><b>// 01</b>Код из SMS, PIN и CVV не говорим никому, даже «банку».</div>
+        <div class="rule"><b>// 02</b>Звонят «из банка»: кладём трубку и звоним сами по номеру с карты.</div>
+        <div class="rule"><b>// 03</b>Просят деньги вперёд, срочно и по секрету? Это обман.</div>
+        <div class="rule"><b>// 04</b>Сомневаетесь — сначала проверьте здесь или спросите близкого.</div>
+    </div>
+</section>
+
+<!-- ===== Блок SOS ===== -->
+<div class="card lp-sos">
+    <div>
+        <h3>🆘 Уже попались? Не паникуйте.</h3>
+        <span class="muted">
+            Пошаговый план действий, заявление в банк и быстрый звонок: чем раньше, тем больше шансов вернуть деньги.
+        </span>
+    </div>
+    <a href="/sos"><button type="button">Открыть SOS</button></a>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+{% endblock %}
